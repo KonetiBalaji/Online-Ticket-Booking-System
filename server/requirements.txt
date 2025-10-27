@@ -1,0 +1,11 @@
+django==4.2.16
+djangorestframework==3.14.0
+djangorestframework-simplejwt==5.3.1
+mongoengine==0.29.1
+git+https://github.com/umutbozkurt/django-rest-framework-mongoengine.git
+python-dotenv==1.0.1
+qrcode[pil]==7.4.2
+Pillow==10.4.0
+drf-spectacular==0.27.2
+django-cors-headers==4.4.0
+

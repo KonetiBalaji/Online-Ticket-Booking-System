@@ -1,0 +1,217 @@
+/* Full-screen layout */
+.app-container {
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(to top, #a0d8ef, #e0f7fa);
+}
+
+/* Cloud styling (big emoji) */
+.cloud {
+  position: absolute;
+  font-size: 100px;
+  opacity: 0.7;
+  animation: moveClouds 60s linear infinite;
+  user-select: none;
+  pointer-events: none;
+}
+
+.cloud1 {
+  top: 60px;
+  left: -150px;
+  animation-delay: 0s;
+}
+
+.cloud2 {
+  top: 180px;
+  left: -300px;
+  animation-delay: 10s;
+}
+
+.cloud3 {
+  top: 300px;
+  left: -250px;
+  animation-delay: 20s;
+}
+
+@keyframes moveClouds {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(160vw);
+  }
+}
+
+/* Title area */
+.title-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+  position: relative;
+  z-index: 2;
+}
+
+/* youGO text */
+.yougo-text {
+  font-size: 64px;
+  font-weight: bold;
+  color: #333;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.go-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-left: 0;
+}
+
+.go {
+  color: #28a745;
+  display: inline-block;
+}
+
+/* Rotate GO */
+.rotate-go {
+  animation: spinGo 2s ease-in-out forwards;
+}
+
+@keyframes spinGo {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Plane stays visually fixed under GO */
+.plane {
+  position: absolute;
+  top: 100%; /* just under GO */
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* Content below title */
+.content {
+  margin-top: 50px;
+  font-size: 18px;
+  color: #222;
+}
+
+/* Navbar links */
+.title-container nav a {
+  margin: 0 8px;
+  color: #0b5d76;
+}
+.title-container nav a:hover {
+  text-decoration: underline;
+}
+
+/* Events page */
+.events-page {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+.events-title {
+  margin: 0 0 12px;
+}
+
+.events-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 12px;
+  padding: 10px 12px;
+  backdrop-filter: blur(2px);
+}
+
+.events-search {
+  flex: 1;
+  border: 1px solid rgba(0,0,0,0.15);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.events-sort {
+  display: flex;
+  gap: 10px;
+}
+.events-sort label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 10px;
+  padding: 6px 8px;
+}
+
+.table-wrapper {
+  margin-top: 14px;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 12px;
+  overflow: auto;
+}
+
+.events-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.events-table thead th {
+  text-align: left;
+  padding: 12px;
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,0.9);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.events-table tbody td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.events-table tbody tr:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.pagination .page-number {
+  padding: 8px 14px;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 10px;
+}
+
+.events-state {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.6);
+}
+.events-state.error {
+  background: rgba(255, 67, 67, 0.12);
+  color: #7a1010;
+  border: 1px solid rgba(122,16,16,0.2);
+}
