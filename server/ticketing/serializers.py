@@ -1,20 +1,21 @@
-from rest_framework_mongoengine import serializers
+from rest_framework_mongoengine import serializers as me_serializers
+from rest_framework import serializers as drf_serializers
 from .models import User, Event, Booking, Seat
 
 
-class SeatEmbeddedSerializer(serializers.EmbeddedDocumentSerializer):
+class SeatEmbeddedSerializer(me_serializers.EmbeddedDocumentSerializer):
     class Meta:
         model = Seat
         fields = ("section", "row", "number", "price", "is_available")
 
 
-class UserSerializer(serializers.DocumentSerializer):
+class UserSerializer(me_serializers.DocumentSerializer):
     class Meta:
         model = User
         fields = ("id", "email", "name", "created_at")
 
 
-class EventSerializer(serializers.DocumentSerializer):
+class EventSerializer(me_serializers.DocumentSerializer):
     seats = SeatEmbeddedSerializer(many=True)
 
     class Meta:
@@ -32,10 +33,10 @@ class EventSerializer(serializers.DocumentSerializer):
         )
 
 
-class BookingSerializer(serializers.DocumentSerializer):
+class BookingSerializer(me_serializers.DocumentSerializer):
     seats = SeatEmbeddedSerializer(many=True)
     user = UserSerializer(read_only=True)
-    event_name = serializers.SerializerMethodField()
+    event_name = drf_serializers.SerializerMethodField()
 
     class Meta:
         model = Booking

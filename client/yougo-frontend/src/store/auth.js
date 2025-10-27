@@ -3,7 +3,10 @@ import api from '../api/axios';
 
 export const useAuthStore = create((set) => ({
   user: null,
-  token: localStorage.getItem('token'),
+  token: (() => {
+    const raw = localStorage.getItem('token');
+    return raw && raw !== 'null' && raw !== 'undefined' ? raw : null;
+  })(),
   login: async (email, password) => {
     const { data } = await api.post('/api/auth/login', { email, password });
     localStorage.setItem('token', data.access);

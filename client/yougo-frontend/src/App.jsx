@@ -11,6 +11,7 @@ import './App.css';
 
 function App() {
   const token = useAuthStore((s) => s.token);
+  const logout = useAuthStore((s) => s.logout);
   const [rotateGo, setRotateGo] = useState(false);
 
   useEffect(() => {
@@ -37,7 +38,16 @@ function App() {
           <nav style={{ marginTop: 10 }}>
             <Link to="/events" style={{ marginRight: 12 }}>Events</Link>
             {token ? (
-              <Link to="/bookings">My Bookings</Link>
+              <>
+                <Link to="/bookings" style={{ marginRight: 12 }}>My Bookings</Link>
+                <button
+                  className="btn btn-ghost"
+                  onClick={() => { logout(); alert('Logged out successfully'); }}
+                  style={{ padding: '6px 10px' }}
+                >
+                  Logout
+                </button>
+              </>
             ) : (
               <>
                 <Link to="/login" style={{ marginRight: 12 }}>Login</Link>

@@ -15,15 +15,17 @@ export default function BookingConfirmation() {
   if (!booking) return <div>Loading...</div>;
 
   return (
-    <div>
-      <h2>Booking Confirmed</h2>
-      <div>Booking ID: {booking.id}</div>
-      <div>Total: ${booking.total_amount}</div>
-      {qr && (
-        <div style={{ marginTop: 12 }}>
-          <img src={qr} alt="QR" />
-        </div>
-      )}
+    <div className="events-page" style={{ maxWidth: 720 }}>
+      <div className="card" style={{ textAlign: 'center' }}>
+        <h2>Booking Confirmed</h2>
+        <div style={{ marginTop: 8 }}>Booking ID: {booking.id}</div>
+        <div style={{ marginTop: 4, fontWeight: 600 }}>Total: {new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(booking.total_amount)}</div>
+        {qr && (
+          <div style={{ marginTop: 16 }}>
+            <img src={qr} alt="QR" style={{ background: '#fff', padding: 10, borderRadius: 12, border: '1px solid rgba(0,0,0,0.08)' }} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

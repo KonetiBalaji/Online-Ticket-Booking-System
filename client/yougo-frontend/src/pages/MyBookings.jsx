@@ -17,20 +17,26 @@ export default function MyBookings() {
   }, [page, pageSize]);
 
   return (
-    <div>
-      <h2>My Bookings</h2>
-      <ul>
+    <div className="events-page">
+      <h2 className="events-title">My Bookings</h2>
+      <div>
         {items.map(b => (
-          <li key={b.id}>
-            {b.event} - ${b.total_amount}
-            <button style={{ marginLeft: 8 }} onClick={() => navigate(`/booking/${b.id}/confirm`)}>View</button>
-          </li>
+          <div key={b.id} className="list-card">
+            <div>
+              <div style={{ fontWeight: 600 }}>{b.event_name || 'Event'}</div>
+              <div style={{ fontSize: 14, color: '#374151' }}>Total {new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(b.total_amount)}</div>
+            </div>
+            <button className="btn btn-ghost" onClick={() => navigate(`/booking/${b.id}/confirm`)}>View</button>
+          </div>
         ))}
-      </ul>
-      <div style={{ marginTop: 12 }}>
-        <button onClick={() => setPage(Math.max(1, page - 1))} disabled={page === 1}>Prev</button>
-        <span style={{ margin: '0 8px' }}>{page}</span>
-        <button onClick={() => setPage(page * pageSize < total ? page + 1 : page)} disabled={page * pageSize >= total}>Next</button>
+        {items.length === 0 && (
+          <div className="events-state">No bookings yet.</div>
+        )}
+      </div>
+      <div className="pagination">
+        <button className="btn btn-ghost" onClick={() => setPage(Math.max(1, page - 1))} disabled={page === 1}>Prev</button>
+        <span className="page-number">{page}</span>
+        <button className="btn btn-ghost" onClick={() => setPage(page * pageSize < total ? page + 1 : page)} disabled={page * pageSize >= total}>Next</button>
       </div>
     </div>
   );

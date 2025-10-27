@@ -38,9 +38,9 @@ export default function Events() {
     { header: 'Name', accessorKey: 'name' },
     { header: 'Date', accessorKey: 'date_time' },
     { header: 'Venue', accessorKey: 'venue' },
-    { header: 'Base Price', accessorKey: 'base_price' },
+    { header: 'Base Price', accessorKey: 'base_price', cell: ({ getValue }) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(Number(getValue())) },
     { header: 'Actions', cell: ({ row }) => (
-      <button onClick={() => navigate(`/events/${row.original.id}`)}>View</button>
+      <button className="btn btn-ghost" onClick={() => navigate(`/events/${row.original.id}`)}>View</button>
     ) },
   ], [navigate]);
 
@@ -110,9 +110,9 @@ export default function Events() {
       )}
 
       <div className="pagination">
-        <button onClick={() => setPage(Math.max(1, page - 1))} disabled={page === 1}>Prev</button>
+        <button className="btn btn-ghost" onClick={() => setPage(Math.max(1, page - 1))} disabled={page === 1}>Prev</button>
         <span className="page-number">{page}</span>
-        <button onClick={() => setPage(page * pageSize < total ? page + 1 : page)} disabled={page * pageSize >= total}>Next</button>
+        <button className="btn btn-ghost" onClick={() => setPage(page * pageSize < total ? page + 1 : page)} disabled={page * pageSize >= total}>Next</button>
       </div>
     </div>
   );

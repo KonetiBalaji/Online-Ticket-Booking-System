@@ -13,20 +13,33 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await login(form.email, form.password);
-    navigate('/events');
+    try {
+      await login(form.email, form.password);
+      alert('Login successful');
+      navigate('/events');
+    } catch (err) {
+      const msg = err?.response?.data?.detail || err?.message || 'Login failed';
+      alert(String(msg));
+    }
   };
 
   return (
-    <div>
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
-        <input name="email" placeholder="Email" type="email" onChange={handleChange} required /><br /><br />
-        <input name="password" placeholder="Password" type="password" onChange={handleChange} required /><br /><br />
-        <button type="submit">Login</button>
-      </form>
-      <br />
-      <button onClick={() => navigate(-1)}>Back</button>
+    <div className="auth-container">
+      <div className="card">
+        <h2>Login</h2>
+        <form onSubmit={handleSubmit} style={{ width: '100%' }}>
+          <div className="form-row">
+            <input className="input" name="email" placeholder="Email" type="email" onChange={handleChange} required />
+          </div>
+          <div className="form-row">
+            <input className="input" name="password" placeholder="Password" type="password" onChange={handleChange} required />
+          </div>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button className="btn" type="submit">Login</button>
+            <button className="btn btn-secondary" type="button" onClick={() => navigate(-1)}>Back</button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

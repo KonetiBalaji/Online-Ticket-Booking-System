@@ -27,23 +27,31 @@ export default function EventDetail() {
   };
 
   return (
-    <div>
-      <h2>{event.name}</h2>
-      <p>{event.description}</p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 8 }}>
-        {(event.seats || []).map((seat, idx) => {
-          const key = `${seat.section}-${seat.row}-${seat.number}-${idx}`;
-          const disabled = !seat.is_available;
-          const active = selected.some(s => s.section === seat.section && s.row === seat.row && s.number === seat.number);
-          return (
-            <button key={key} disabled={disabled} onClick={() => toggleSeat(seat)} style={{ background: active ? '#4caf50' : '#eee' }}>
-              {seat.section}-{seat.row}-{seat.number}
-            </button>
-          );
-        })}
-      </div>
-      <div style={{ marginTop: 12 }}>
-        <button disabled={!selected.length} onClick={book}>Book Selected ({selected.length})</button>
+    <div className="events-page" style={{ maxWidth: 820 }}>
+      <div className="card" style={{ maxWidth: 820 }}>
+        <h2>{event.name}</h2>
+        <p>{event.description}</p>
+        <div className="seats-grid" style={{ marginTop: 10 }}>
+          {(event.seats || []).map((seat, idx) => {
+            const key = `${seat.section}-${seat.row}-${seat.number}-${idx}`;
+            const disabled = !seat.is_available;
+            const active = selected.some(s => s.section === seat.section && s.row === seat.row && s.number === seat.number);
+            return (
+              <button
+                key={key}
+                disabled={disabled}
+                onClick={() => toggleSeat(seat)}
+                className={`seat-btn${active ? ' active' : ''}`}
+              >
+                {seat.section}-{seat.row}-{seat.number}
+              </button>
+            );
+          })}
+        </div>
+        <div style={{ marginTop: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div>{selected.length} seat(s) selected</div>
+          <button className="btn" disabled={!selected.length} onClick={book}>Book Selected</button>
+        </div>
       </div>
     </div>
   );
